@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="福島ロッキンコミュニティ（FLC）の活動の様子。レッスンやイベントの写真・動画。">
+<title>FLC — 活動の様子</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="FLC 福島ロッキンコミュニティ"><meta property="og:title" content="FLC — 活動の様子"><meta property="og:description" content="福島ロッキンコミュニティ（FLC）の活動の様子。レッスンやイベントの写真・動画。"><meta property="og:url" content="https://fukushima-locking.github.io/activity.html"><meta property="og:image" content="https://fukushima-locking.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f3f0e5"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="phrase.js" defer></script>
+<style>
+:root{--ink:#20231e;--paper:#f3f0e5;--card:#fffdf6;--orange:#ee6037;--green:#dce5cb;--muted:#5d6157;--line:#20231e30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;line-height:1.75}
+a{color:inherit}
+button{font:inherit}
+p{}
+.nw{white-space:nowrap}
+[hidden]{display:none!important}
+.notice{background:var(--green);text-align:center;font-size:11px;padding:7px 15px;letter-spacing:.05em}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(20px,env(safe-area-inset-right)) 16px max(20px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.logo{font-size:30px;font-weight:950;letter-spacing:-3px;text-decoration:none;line-height:1}
+.logo span{font-size:9px;display:block;letter-spacing:1.5px;margin-top:7px}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links a{font-size:12px;font-weight:bold;text-decoration:none;border:1px solid;border-radius:30px;padding:6px 14px;white-space:nowrap}
+main{max-width:1080px;margin:0 auto;padding:30px max(20px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:44px}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:.14em}
+h1{font-size:clamp(40px,11vw,72px);line-height:.95;letter-spacing:-.05em;margin:10px 0 0;font-weight:950}
+h1 em{color:var(--orange);font-style:normal}
+.lead{margin:14px 0 0;font-size:14px;max-width:34em}
+.album{display:flex;flex-direction:column;gap:14px}
+.album-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-top:2px solid var(--ink);padding-top:12px}
+.album-head time{font-size:12px;font-weight:bold;letter-spacing:.08em;color:var(--orange);font-variant-numeric:tabular-nums}
+.album-head h2{margin:0;font-size:22px;line-height:1.35}
+.album p.desc{margin:0;font-size:14px;white-space:pre-line;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tile{position:relative;aspect-ratio:1;max-width:100%;overflow:hidden;border:0;padding:0;background:var(--green);cursor:zoom-in;border-radius:3px}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tile:hover img{transform:scale(1.04)}
+.tile:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tile.video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0007)}
+.play{position:absolute;left:10px;bottom:8px;z-index:1;color:#fff;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:6px}
+.play i{width:26px;height:26px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:11px}
+.more{align-self:flex-start;background:transparent;border:1.5px solid var(--ink);border-radius:30px;padding:8px 18px;font-weight:bold;font-size:13px;cursor:pointer}
+.state{border:1px dashed var(--line);border-radius:6px;padding:26px;text-align:center;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+/* 拡大表示 */
+.lb{position:fixed;inset:0;z-index:20;background:#141612f2;display:flex;flex-direction:column;color:#fff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:12px;gap:10px}
+.lb-top b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb button{background:none;border:0;color:#fff;cursor:pointer}
+.lb-close{font-size:28px;line-height:1;padding:4px 8px}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-stage iframe{width:min(100%,960px);aspect-ratio:16/9;max-height:100%;border:0;background:#000}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:34px;padding:16px 12px;opacity:.85}
+.lb-prev{left:4px}.lb-next{right:4px}
+.lb-msg{font-size:13px;opacity:.85;padding:20px;text-align:center}
+.lb button:focus-visible{outline:2px solid var(--orange)}
+</style>
+</head>
+<body>
+<div class="notice" id="notice">制作プレビュー · 写真と動画はセットアップ後に表示されます</div>
+<header><a class="logo" href="index.html" aria-label="FLC トップへ">FLC<span>FUKUSHIMA LOCKING COMMUNITY</span></a><nav class="links" aria-label="ページ"><a href="team.html">運営メンバー</a><a href="index.html">トップへ</a></nav></header>
+<main>
+  <div><div class="eyebrow">ACTIVITY / 活動の様子</div><h1>LOCK<br>IN <em>MOTION.</em></h1><p class="lead">レッスンやイベントの様子を、<span class="nw">写真と動画で紹介します。</span></p></div>
+  <div id="albums"><div class="state">読み込み中…</div></div>
+</main>
+<footer><span><span class="nw">福島ロッキンコミュニティ</span></span><nav><a href="first.html">はじめての方</a><a href="members.html">出欠連絡</a><a href="team.html">運営メンバー</a><a href="privacy.html">個人情報の取り扱い</a><a data-line hidden href="#" target="_blank" rel="noopener">LINEでお問い合わせ</a></nav></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="拡大表示" hidden>
+  <div class="lb-top"><b id="lb-title"></b><span id="lb-count"></span><button class="lb-close" id="lb-close" aria-label="閉じる">×</button></div>
+  <div class="lb-stage" id="lb-stage"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+var ENDPOINT = window.FLC_ENDPOINT || '';
+var PER = 12;
+function img(it, w){ return it.src || ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.id) + '&sz=w' + w); }
+function alt(it){ return it.src ? '' : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(it.id) + '=w1200'; }
+function el(tag, attrs, kids){ var n = document.createElement(tag); for (var k in (attrs || {})) { if (k === 'text') n.textContent = attrs[k]; else if (k === 'cls') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); } (kids || []).forEach(function(c){ if (c) n.appendChild(c); }); return n; }
+
+function tile(album, i){
+  var it = album.items[i];
+  var b = el('button', { cls: 'tile' + (it.type === 'video' ? ' video' : ''), type: 'button', 'aria-label': album.title + ' ' + (it.type === 'video' ? '動画' : '写真') + ' ' + (i + 1) });
+  var im = el('img', { src: img(it, 600), alt: '', loading: 'lazy', decoding: 'async' });
+  im.addEventListener('error', function(){ var a = alt(it); if (a && im.src !== a) im.src = a; }, { once: true });
+  b.appendChild(im);
+  if (it.type === 'video') b.appendChild(el('span', { cls: 'play' }, [el('i', { text: '▶' }), document.createTextNode('動画')]));
+  b.addEventListener('click', function(){ openLb(album, i); });
+  return b;
+}
+
+function render(data){
+  var box = document.getElementById('albums'); box.textContent = '';
+  var albums = (data && data.albums) || [];
+  if (!albums.length) { box.appendChild(el('div', { cls: 'state', text: ENDPOINT ? 'まだ写真や動画はありません。活動のあとに追加していきます。' : '写真と動画は準備中です。' })); return; }
+  box.style.display = 'flex'; box.style.flexDirection = 'column'; box.style.gap = '44px';
+  albums.forEach(function(a){
+    var sec = el('section', { cls: 'album' });
+    var head = el('div', { cls: 'album-head' });
+    if (a.label) head.appendChild(el('time', { datetime: a.date, text: a.label }));
+    head.appendChild(el('h2', { text: a.title }));
+    sec.appendChild(head);
+    if (a.desc) sec.appendChild(el('p', { cls: 'desc', text: a.desc }));
+    var grid = el('div', { cls: 'grid' });
+    var shown = Math.min(PER, a.items.length);
+    for (var i = 0; i < shown; i++) grid.appendChild(tile(a, i));
+    sec.appendChild(grid);
+    if (a.items.length > shown) {
+      var more = el('button', { cls: 'more', type: 'button', text: 'もっと見る（あと' + (a.items.length - shown) + '件）' });
+      more.addEventListener('click', function(){ for (var j = grid.children.length; j < a.items.length; j++) grid.appendChild(tile(a, j)); more.remove(); });
+      sec.appendChild(more);
+    }
+    box.appendChild(sec);
+  });
+}
+
+/* 拡大表示 */
+var cur = null, idx = 0, lastFocus = null;
+var lb = document.getElementById('lb'), stage = document.getElementById('lb-stage');
+function show(){
+  var it = cur.items[idx]; stage.textContent = '';
+  document.getElementById('lb-title').textContent = cur.title;
+  document.getElementById('lb-count').textContent = (idx + 1) + ' / ' + cur.items.length;
+  if (it.type === 'video') {
+    if (it.src) stage.appendChild(el('div', { cls: 'lb-msg', text: '（見本のため動画は再生できません）' }));
+    else stage.appendChild(el('iframe', { src: 'https://drive.google.com/file/d/' + encodeURIComponent(it.id) + '/preview', allow: 'autoplay; fullscreen', allowfullscreen: '', title: cur.title + ' の動画' }));
+  } else {
+    var im = el('img', { src: img(it, 1600), alt: cur.title + ' の写真' });
+    im.addEventListener('error', function(){ var a = alt(it); if (a && im.src !== a) im.src = a.replace('=w1200', '=w1600'); }, { once: true });
+    stage.appendChild(im);
+  }
+  if (cur.items.length > 1) {
+    var p = el('button', { cls: 'lb-nav lb-prev', 'aria-label': '前へ', text: '‹' }); p.addEventListener('click', function(){ step(-1); });
+    var n = el('button', { cls: 'lb-nav lb-next', 'aria-label': '次へ', text: '›' }); n.addEventListener('click', function(){ step(1); });
+    stage.appendChild(p); stage.appendChild(n);
+  }
+}
+function step(d){ idx = (idx + d + cur.items.length) % cur.items.length; show(); }
+function openLb(a, i){ cur = a; idx = i; lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = 'hidden'; show(); document.getElementById('lb-close').focus(); }
+function closeLb(){ lb.hidden = true; stage.textContent = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+document.getElementById('lb-close').addEventListener('click', closeLb);
+document.addEventListener('keydown', function(e){ if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+var sx = null;
+stage.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+stage.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50 && cur.items.length > 1) step(dx < 0 ? 1 : -1); });
+stage.addEventListener('click', function(e){ if (e.target === stage) closeLb(); });
+
+/* 読み込み */
+if (ENDPOINT) document.getElementById('notice').hidden = true;
+if (window.FLC_PREVIEW_GALLERY) { document.getElementById('notice').textContent = '見本の写真です（実在の活動ではありません）'; render(window.FLC_PREVIEW_GALLERY); }
+else if (ENDPOINT) fetch(ENDPOINT + '?gallery=1').then(function(r){ return r.json(); }).then(render).catch(function(){ render({ albums: [] }); document.querySelector('#albums .state').textContent = '読み込めませんでした。時間をおいて開き直してください。'; });
+else render({ albums: [] });
+</script>
+</body>
+</html>

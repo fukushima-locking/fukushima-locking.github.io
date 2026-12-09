@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="2回目以降の方は、ここから自分専用の出欠連絡ページを開けます。">
+<title>FLC — 出欠連絡</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="FLC 福島ロッキンコミュニティ"><meta property="og:title" content="FLC — 出欠連絡"><meta property="og:description" content="2回目以降の方は、ここから自分専用の出欠連絡ページを開けます。"><meta property="og:url" content="https://fukushima-locking.github.io/members.html"><meta property="og:image" content="https://fukushima-locking.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f3f0e5"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="phrase.js" defer></script>
+<style>
+:root{--ink:#20231e;--paper:#f3f0e5;--card:#fffdf6;--orange:#ee6037;--green:#dce5cb;--muted:#5d6157;--line:#20231e30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;line-height:1.75}
+a{color:inherit}
+button,input{font:inherit}
+.notice{background:var(--green);text-align:center;font-size:11px;padding:7px 15px;letter-spacing:.05em}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(20px,env(safe-area-inset-right)) 16px max(20px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.logo{font-size:30px;font-weight:950;letter-spacing:-3px;text-decoration:none;line-height:1}
+.logo span{font-size:9px;display:block;letter-spacing:1.5px;margin-top:7px}
+.back{font-size:12px;font-weight:bold;text-decoration:none;border:1px solid;border-radius:30px;padding:6px 14px}
+main{max-width:560px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:.14em}
+h1{font-size:30px;line-height:1.25;margin:6px 0 0;letter-spacing:-.02em}
+.lead{margin:0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:17px}
+.card p{margin:0;font-size:13px}
+.muted{color:var(--muted)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;background:var(--orange);color:#fff;border-radius:6px;padding:18px 20px;font-weight:bold;font-size:18px;border:0;width:100%;cursor:pointer}
+.go.dark{background:var(--ink)}
+.go:disabled{opacity:.5;cursor:wait}
+.go:focus-visible,.link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.link{background:none;border:0;padding:0;font-size:12px;text-decoration:underline;color:var(--muted);cursor:pointer;align-self:flex-start}
+.field{display:block;font-size:12px;font-weight:bold}
+.field input{display:block;width:100%;border:1px solid #9b9e90;background:transparent;border-radius:3px;padding:12px;margin-top:8px;color:var(--ink);font-size:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.error{color:#b3261e;font-size:13px;font-weight:bold;margin:0}
+.steps{margin:0;padding-left:1.3em;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.nw{white-space:nowrap}p,li{}
+.site-notice{background:var(--orange);color:#fff;font-weight:bold;font-size:13px;line-height:1.7;padding:10px 20px;white-space:pre-line}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="notice" id="notice">制作プレビュー · 受付はまだ開始していません</div><div class="site-notice" id="site-notice" role="status" hidden></div>
+<header><a class="logo" href="index.html" aria-label="FLC トップへ">FLC<span>FUKUSHIMA LOCKING COMMUNITY</span></a><a class="back" href="index.html">トップへ</a></header>
+<main>
+  <div><div class="eyebrow">FOR MEMBERS / 2回目以降の方</div><h1>出欠連絡</h1></div>
+  <p class="lead">申し込みは不要です。<span class="nw">あなた専用の出欠連絡ページで、</span><span class="nw">開催日ごとに</span><span class="nw">「参加する／欠席する」を</span><span class="nw">押してください。</span>当日のキャンセルも、<span class="nw">クラス開始時刻</span><span class="nw">（キッズ18:00／アダルト19:00）</span><span class="nw">まで変更できます。</span></p>
+
+  <section class="card" id="saved" hidden>
+    <h2>この端末で前に開いたページ</h2>
+    <a class="go" id="saved-go" href="#">自分の出欠連絡ページを開く <span aria-hidden="true">→</span></a>
+    <button type="button" class="link" id="forget">別の人のページを開く（この端末の記録を消す）</button>
+  </section>
+
+  <form class="card" id="find" novalidate>
+    <h2>専用ページを開く</h2>
+    <p class="muted">初回の申し込みで入力した、<span class="nw">ふりがなと電話番号を</span><span class="nw">入れてください。</span></p>
+    <label class="field">ふりがな<input name="kana" id="kana" maxlength="60" placeholder="例：ふくしま たろう" required></label>
+    <label class="field">電話番号<input name="phone" id="phone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="例：090-1234-5678" required></label>
+    <label class="hp" aria-hidden="true">website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="error" id="error" role="alert" hidden></p>
+    <button class="go dark" type="submit" id="submit">出欠連絡ページを開く <span aria-hidden="true">→</span></button>
+  </form>
+
+  <section class="card">
+    <h2>次から早く開くには</h2>
+    <ol class="steps"><li>専用ページを開いたら、<span class="nw">Safariの共有ボタン</span><span class="nw">→「ホーム画面に追加」</span></li><li>この端末なら、<span class="nw">トップの「2回目以降の方」</span><span class="nw">からも直接開けます</span></li></ol>
+    <p class="muted">はじめての方は <a href="first.html#join">こちらから申し込み</a>。</p>
+    <p class="muted" data-line-wrap hidden>見つからないときや、わからないことは、<a data-line hidden href="#" target="_blank" rel="noopener">LINEでお問い合わせ</a>ください。</p>
+    <p class="muted"><a href="activity.html">活動の様子</a> ／ <a href="team.html">運営メンバー</a> ／ <a href="privacy.html">個人情報の取り扱い</a></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+var ENDPOINT = window.FLC_ENDPOINT || '';
+var KEY = 'flc-member-url', OK = /^https:\/\/script\.google\.com\//;
+var form = document.getElementById('find'), err = document.getElementById('error'), btn = document.getElementById('submit');
+if (ENDPOINT) document.getElementById('notice').hidden = true;
+if (ENDPOINT) flcSite().then(function(s){
+  if (s && s.ok && s.notice) { var n = document.getElementById('site-notice'); n.textContent = s.notice; n.hidden = false; }
+}).catch(function(){});
+function saved(){ try { var u = localStorage.getItem(KEY); return u && OK.test(u) ? u : ''; } catch (e) { return ''; } }
+function showSaved(){ var u = saved(); document.getElementById('saved').hidden = !u; if (u) document.getElementById('saved-go').href = u; }
+showSaved();
+document.getElementById('forget').addEventListener('click', function(){ try { localStorage.removeItem(KEY); } catch (e) {} showSaved(); form.kana.focus(); });
+form.addEventListener('submit', function(e){
+  e.preventDefault(); err.hidden = true;
+  var tel = form.phone.value.replace(/[^0-9]/g, ''), msg = '';
+  if (!form.kana.value.trim()) msg = 'ふりがなを入力してください。';
+  else if (tel.length < 10 || tel.length > 11) msg = '電話番号を正しく入力してください。';
+  else if (!ENDPOINT) msg = '現在は準備中のため開けません。';
+  if (msg) { err.textContent = msg; err.hidden = false; return; }
+  btn.disabled = true;
+  fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'lookup', kana: form.kana.value, phone: form.phone.value, website: form.website.value }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j.ok || !OK.test(j.memberUrl || '')) throw new Error(j.error || '見つかりませんでした。');
+      try { localStorage.setItem(KEY, j.memberUrl); } catch (e) {}
+      location.href = j.memberUrl;
+    })
+    .catch(function(x){
+      err.textContent = (x.message && x.message.length < 90 && !/fetch|JSON|load/i.test(x.message)) ? x.message : '通信に失敗しました。もう一度お試しください。';
+      err.hidden = false; btn.disabled = false;
+    });
+});
+</script>
+</body>
+</html>
